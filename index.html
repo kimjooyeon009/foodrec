@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>오늘 편의점 뭐 먹지? 🍙 | 편의점 한 끼 영양 조합 계산기</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-viewport">
+
+    <!-- ================= 1. 첫 화면 ================= -->
+    <section id="view-intro" class="view-screen active">
+      <header class="top-bar">
+        <div class="top-brand">🍙 오늘 편의점 뭐 먹지?</div>
+        <div class="sdg-pill">🌱 SDGs 3 · 건강과 웰빙</div>
+      </header>
+
+      <div class="intro-body">
+        <div class="intro-hero">
+          <div class="hero-illustration">
+            <span class="hero-main-emoji">🍙</span>
+            <span class="float-badge fb-1">🥗</span>
+            <span class="float-badge fb-2">🥚</span>
+            <span class="float-badge fb-3">🥛</span>
+          </div>
+
+          <h1 class="intro-title">오늘 편의점 <span>뭐 먹지?</span> 🍙</h1>
+          <p class="intro-desc">편의점 한 끼, 영양까지 똑똑하게 골라주는 계산기</p>
+
+          <div class="intro-tags">
+            <span class="tag-chip">🏪 CU·세븐일레븐 맞춤</span>
+            <span class="tag-chip">📊 7대 영양소 분석</span>
+            <span class="tag-chip">✨ 더 건강한 조합 추천</span>
+          </div>
+
+          <div class="intro-sdg-card">
+            <div class="intro-sdg-title">💚 SDGs 3. 건강과 웰빙 프로젝트</div>
+            <div class="intro-sdg-text">
+              식약처 1일 영양성분 기준치의 1/3을 한 끼 기준으로 삼아, 편의점에서도 나트륨과 당류를 줄이고 균형 잡힌 식사를 할 수 있도록 도와드려요.
+            </div>
+          </div>
+        </div>
+
+        <button id="btn-start" class="btn-primary-lg" type="button">
+          <span>내 한 끼 조합하기</span>
+          <span>👉</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= 2. 입력 화면 ================= -->
+    <section id="view-input" class="view-screen">
+      <header class="top-bar">
+        <div class="top-brand">🍙 한 끼 조합하기</div>
+        <button id="btn-reset-all" class="btn-ghost-sm" type="button">처음부터 초기화</button>
+      </header>
+
+      <div class="input-scroll-area">
+
+        <!-- 1. 편의점 선택 -->
+        <div class="section-card" id="card-store">
+          <div class="section-head">
+            <div class="section-title">1. 어디 편의점 가세요? 🏪</div>
+            <span class="req-badge">선택 완료</span>
+          </div>
+          <div class="store-grid" id="store-options">
+            <button type="button" class="pill-choice selected" data-store="전체">
+              <span>전체</span>
+              <span class="store-sub">모든 상품</span>
+            </button>
+            <button type="button" class="pill-choice" data-store="CU">
+              <span>CU</span>
+              <span class="store-sub">CU + 공통</span>
+            </button>
+            <button type="button" class="pill-choice" data-store="세븐일레븐">
+              <span>세븐일레븐</span>
+              <span class="store-sub">세븐 + 공통</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 2. 오늘의 식사 목표 -->
+        <div class="section-card" id="card-goal">
+          <div class="section-head">
+            <div class="section-title">2. 오늘의 식사 목표 🎯</div>
+            <span class="req-badge" id="goal-status-badge">필수 선택</span>
+          </div>
+          <div class="goal-grid" id="goal-options">
+            <button type="button" class="goal-card" data-goal="balance">
+              <div class="goal-top">
+                <span>⚖️</span>
+                <span class="goal-check">✓</span>
+              </div>
+              <div class="goal-name">균형 잡힌 한 끼</div>
+              <div class="goal-desc">탄·단·지·나트륨 고르게 챙기기</div>
+            </button>
+            <button type="button" class="goal-card" data-goal="sodium">
+              <div class="goal-top">
+                <span>🧂</span>
+                <span class="goal-check">✓</span>
+              </div>
+              <div class="goal-name">나트륨 줄이기</div>
+              <div class="goal-desc">짠맛 덜고 가볍게 속 편하게</div>
+            </button>
+            <button type="button" class="goal-card" data-goal="protein">
+              <div class="goal-top">
+                <span>💪</span>
+                <span class="goal-check">✓</span>
+              </div>
+              <div class="goal-name">단백질 채우기</div>
+              <div class="goal-desc">든든한 단백질 한 끼 기준 채우기</div>
+            </button>
+            <button type="button" class="goal-card" data-goal="light">
+              <div class="goal-top">
+                <span>🥗</span>
+                <span class="goal-check">✓</span>
+              </div>
+              <div class="goal-name">가볍게 먹기</div>
+              <div class="goal-desc">열량·당류 부담 없이 산뜻하게</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. 주식 선택 (필수, 1~2개) -->
+        <div class="section-card" id="card-main">
+          <div class="section-head">
+            <div class="section-title">3. 주식 고르기 🍱</div>
+            <span class="req-badge" id="main-count-badge">필수 · 0/2개</span>
+          </div>
+          <div class="tab-row" id="main-tabs"></div>
+          <div class="product-list" id="main-list"></div>
+        </div>
+
+        <!-- 4. 곁들임 선택 (선택, 0~3개) -->
+        <div class="section-card" id="card-side">
+          <div class="section-head">
+            <div class="section-title">4. 곁들임 더하기 🥚</div>
+            <span class="opt-badge" id="side-count-badge">선택 · 0/3개</span>
+          </div>
+          <div class="tab-row" id="side-tabs"></div>
+          <div class="product-list" id="side-list"></div>
+        </div>
+
+      </div>
+
+      <!-- 하단 고정 요약 바 -->
+      <div class="sticky-cart-bar">
+        <div id="validation-banner" class="validation-banner"></div>
+        <div class="cart-summary-top">
+          <div class="cart-counts" id="cart-counts-text">주식 0/2 · 곁들임 0/3</div>
+          <div class="cart-kcal-live">실시간 합계 <span id="live-kcal-val">0</span> kcal</div>
+        </div>
+        <div class="cart-chips-row" id="cart-chips-row">
+          <span class="cart-empty-hint">아직 담은 상품이 없어요. 주식을 1~2개 골라보세요 🍙</span>
+        </div>
+        <button id="btn-analyze" class="btn-primary-lg" type="button">
+          <span>내 한 끼 분석해 줘!</span>
+          <span>✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ================= 3. 결과 화면 ================= -->
+    <section id="view-result" class="view-screen">
+      <header class="top-bar">
+        <div class="top-brand">📊 한 끼 영양 분석 결과</div>
+        <button id="btn-back-top" class="btn-ghost-sm" type="button">다시 조합하기 🔄</button>
+      </header>
+
+      <div class="result-body">
+        <!-- 1. 한 줄 총평 -->
+        <div class="summary-verdict-card">
+          <div class="verdict-meta-row" id="result-meta-pills"></div>
+          <div class="verdict-headline" id="result-verdict-text"></div>
+          <div class="selected-meal-box" id="result-selected-list"></div>
+        </div>
+
+        <!-- 2. 영양 성분 분석 -->
+        <div class="section-card">
+          <div class="section-head">
+            <div class="section-title">📈 영양 성분 분석</div>
+            <span class="req-badge" id="result-ok-count">적당 0/7</span>
+          </div>
+
+          <!-- 섭취량 조절 슬라이더 -->
+          <div class="sim-box">
+            <div class="sim-head">
+              <span class="sim-title">🥢 섭취량 시뮬레이터 (남겨 먹으면?)</span>
+              <span class="sim-val" id="portion-val-label">100% 다 먹기</span>
+            </div>
+            <input type="range" id="portion-slider" class="sim-slider" min="50" max="100" step="5" value="100">
+            <div class="sim-labels">
+              <span>50% (반만)</span>
+              <span>75%</span>
+              <span>100% (전부)</span>
+            </div>
+          </div>
+
+          <div class="nutri-list" id="result-nutri-bars"></div>
+
+          <div class="bar-legend">
+            <span>세로선 = 한 끼 기준(100%)</span>
+            <span>🟡 부족 · 🟢 적당 · 🔴 과다</span>
+          </div>
+        </div>
+
+        <!-- 3. 더 나은 조합 추천 & 4. 추천 이유 -->
+        <div class="section-card">
+          <div class="section-head">
+            <div class="section-title">✨ 더 나은 조합 추천</div>
+            <span class="req-badge" id="alt-goal-tag">목표 맞춤</span>
+          </div>
+          <div class="alt-list" id="result-alt-list"></div>
+        </div>
+
+        <!-- 5. 안내 문구 -->
+        <div class="disclaimer-box">
+          본 서비스는 식약처 식품영양성분 데이터베이스 기반 참고용 정보이며, 개인의 건강 상태에 따라 필요량은 다를 수 있습니다.
+        </div>
+
+        <button id="btn-retry" class="btn-primary-lg" type="button">
+          <span>다시 조합하기 🔄</span>
+        </button>
+      </div>
+    </section>
+
+    <div id="toast-float" class="toast-float"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
